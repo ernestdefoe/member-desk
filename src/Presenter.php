@@ -86,6 +86,7 @@ class Presenter
         if ($value === null || $value === '') {
             return null;
         }
+
         try {
             $date = $value instanceof \DateTimeInterface ? \Carbon\Carbon::instance($value) : \Carbon\Carbon::parse((string) $value);
         } catch (\Throwable) {

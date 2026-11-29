@@ -141,6 +141,7 @@ class Reports
         if (! is_string($value) || ! preg_match('/^P\d+[DWMY]$/', $value)) {
             return null;
         }
+
         try {
             return new CarbonInterval($value);
         } catch (\Throwable) {

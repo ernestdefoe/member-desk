@@ -160,6 +160,7 @@ class Bulk
                     $failed[] = ['id' => $id, 'displayName' => $m->display_name, 'reason' => $reason];
                     continue;
                 }
+
                 try {
                     $this->actions->apply($actor, $m, $action, $params, $batch);
                     $done++;
