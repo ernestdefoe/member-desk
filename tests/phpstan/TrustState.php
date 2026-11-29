@@ -15,18 +15,27 @@ use Illuminate\Database\Eloquent\Builder;
  */
 class TrustState extends AbstractModel
 {
-    public static function of(User $user): self { return new self(); }
+    public static function of(User $user): self
+    {
+        return new self();
+    }
 
     /**
      * @param Builder<User> $users
      * @param int[] $levels
      * @return Builder<User>
      */
-    public static function whereLevel(Builder $users, array $levels): Builder { return $users; }
+    public static function whereLevel(Builder $users, array $levels): Builder
+    {
+        return $users;
+    }
 
     /**
      * @param Builder<User> $users
      * @return Builder<User>
      */
-    public static function whereSilenced(Builder $users): Builder { return $users; }
+    public static function whereSilenced(Builder $users): Builder
+    {
+        return $users;
+    }
 }
