@@ -27,9 +27,11 @@ An Invision-style members area for Flarum 2. Find any member in seconds, see eve
 
 ```sh
 composer require ernestdefoe/member-desk
-php flarum migrate
+php flarum extension:enable ernestdefoe-member-desk
 php flarum cache:clear
 ```
+
+Enabling runs its migrations; you can also enable it in the admin panel instead of with the command.
 
 Pruning erased members' log entries needs Flarum's scheduler (`php flarum schedule:run` every minute from cron).
 
