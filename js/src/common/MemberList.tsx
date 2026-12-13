@@ -27,7 +27,12 @@ const BULK = ['addGroup', 'removeGroup', 'suspend', 'confirm', 'spammer', 'anony
  * bulk bar once anything is selected. Shared by the admin's Users page and the forum's
  * /member-desk for moderators.
  */
-export default class MemberList extends Component {
+export interface MemberListAttrs {
+  /** Extra buttons for the bar beside Export CSV (the admin page passes core's Create user). */
+  actions?: Mithril.Children;
+}
+
+export default class MemberList extends Component<MemberListAttrs> {
   filtersOpen = false;
   searchTimer: any = null;
 
@@ -69,7 +74,10 @@ export default class MemberList extends Component {
               {t('list.tab_log')}
             </a>
           </nav>
-          <div className="MemberDesk-barActions">{meta.can.export ? this.exportButton() : null}</div>
+          <div className="MemberDesk-barActions">
+            {this.attrs.actions}
+            {meta.can.export ? this.exportButton() : null}
+          </div>
         </div>
 
         <div className="MemberDesk-scope">

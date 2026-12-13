@@ -1,9 +1,12 @@
 import app from 'flarum/admin/app';
 import AdminPage from 'flarum/admin/components/AdminPage';
+import CreateUserModal from 'flarum/admin/components/CreateUserModal';
+import Button from 'flarum/common/components/Button';
 import type Mithril from 'mithril';
 import MemberList from '../common/MemberList';
 import MemberView from '../common/MemberView';
 import LogView from '../common/LogView';
+import { deskState } from '../common/DeskState';
 
 const EXT = 'ernestdefoe-member-desk';
 const a = (key: string, params: Record<string, any> = {}) => app.translator.trans(`${EXT}.admin.${key}`, params);
@@ -23,7 +26,31 @@ export class DeskAdminPage extends AdminPage {
   }
 
   content(): Mithril.Children {
-    return <MemberList />;
+    return <MemberList actions={this.createUserButton()} />;
+  }
+
+  /**
+   * Core's Users page is the only place an admin can add a member (closed-registration forums
+   * need it: madamov, Discuss d/40368/9), so its Create user button and modal come along, as core
+   * shows them: on the admin's Users page, no extra permission.
+   */
+  createUserButton(): Mithril.Children {
+    return (
+      <Button
+        className="Button MemberDesk-createUser"
+        icon="fas fa-user-plus"
+        onclick={() =>
+          app.modal.show(CreateUserModal, {
+            onCreated: () => {
+              if (app.data?.modelStatistics?.users) app.data.modelStatistics.users.total++;
+              deskState().load();
+            },
+          })
+        }
+      >
+        {app.translator.trans('core.admin.users.create_user_button')}
+      </Button>
+    );
   }
 }
 
