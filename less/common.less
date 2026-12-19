@@ -107,7 +107,7 @@ html:not(#x-hi) .MemberDesk {
   font-size: 11px;
   font-weight: 600;
   color: var(--md-faint);
-  margin-left: 6px;
+  margin-inline-start: 6px;
   letter-spacing: 0.01em;
 }
 
@@ -145,7 +145,8 @@ html:not(#x-hi) .MemberDesk {
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  margin: 1px 4px 1px 0;
+  margin-block: 1px;
+  margin-inline: 0 4px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 650;
@@ -165,7 +166,8 @@ html:not(#x-hi) .MemberDesk {
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  margin: 1px 4px 1px 0;
+  margin-block: 1px;
+  margin-inline: 0 4px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 650;
@@ -352,7 +354,7 @@ html:not(#x-hi) .MemberDesk {
   cursor: pointer;
   color: var(--md-text);
   font-weight: 600;
-  text-align: left;
+  text-align: start;
 
   span:first-child {
     overflow: hidden;
@@ -450,7 +452,7 @@ html:not(#x-hi) .MemberDesk .MemberDesk-saveCurrent {
 
   .icon {
     position: absolute;
-    left: 11px;
+    inset-inline-start: 11px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--md-faint);
@@ -458,7 +460,7 @@ html:not(#x-hi) .MemberDesk .MemberDesk-saveCurrent {
   }
   .FormControl {
     width: 100%;
-    padding-left: 34px;
+    padding-inline-start: 34px;
   }
 }
 
@@ -496,14 +498,15 @@ html:not(#x-hi) .MemberDesk .MemberDesk-saveCurrent {
   gap: 6px;
   font-weight: 700;
   color: var(--md-text);
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 .MemberDesk-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 4px 2px 10px;
+  padding-block: 2px;
+  padding-inline: 10px 4px;
   border-radius: 999px;
   background: var(--md-info-bg);
   color: var(--md-info);
@@ -559,7 +562,7 @@ html:not(#x-hi) .MemberDesk .MemberDesk-saveCurrent {
     top: 0;
     z-index: 1;
     background: color-mix(in srgb, var(--md-soft) 55%, var(--md-bg));
-    text-align: left;
+    text-align: start;
     font-size: 12px;
     font-weight: 700;
     color: var(--md-muted);
@@ -587,7 +590,7 @@ html:not(#x-hi) .MemberDesk .MemberDesk-saveCurrent {
     background: var(--md-sel);
   }
   .is-num {
-    text-align: right;
+    text-align: end;
     font-variant-numeric: tabular-nums;
   }
   th.is-num .MemberDesk-sortBtn {
@@ -667,7 +670,7 @@ html:not(#x-hi) .MemberDesk .MemberDesk-saveCurrent {
 }
 
 .MemberDesk-unverifiedIcon {
-  margin-left: 6px;
+  margin-inline-start: 6px;
   color: var(--md-warn);
 }
 
@@ -788,7 +791,8 @@ html:not(#x-hi) .MemberDesk .MemberDesk-saveCurrent {
   align-items: center;
   gap: 10px;
   max-width: calc(100vw - 32px);
-  padding: 8px 8px 8px 16px;
+  padding-block: 8px;
+  padding-inline: 16px 8px;
   border-radius: 12px;
   background: var(--md-text);
   color: var(--md-bg);
@@ -878,7 +882,7 @@ html:not(#x-hi) .MemberDesk .MemberDesk-saveCurrent {
 
 .MemberDesk-online {
   position: absolute;
-  right: 6px;
+  inset-inline-end: 6px;
   bottom: 6px;
   width: 18px;
   height: 18px;
@@ -957,7 +961,7 @@ html:not(#x-hi) .MemberDesk .MemberDesk-saveCurrent {
   gap: 6px;
   flex-wrap: wrap;
   padding-top: 56px;
-  margin-left: auto;
+  margin-inline-start: auto;
 
   .Dropdown-menu {
     min-width: 230px;
@@ -987,13 +991,13 @@ html:not(#x-hi) .MemberDesk .MemberDesk-menuDanger .icon {
 .MemberDesk-stat {
   min-width: 0;
   padding: 14px 18px;
-  border-right: 1px solid var(--md-line);
+  border-inline-end: 1px solid var(--md-line);
   display: flex;
   flex-direction: column;
   gap: 2px;
 
   &:last-child {
-    border-right: 0;
+    border-inline-end: 0;
   }
   dt {
     font-size: 11px;
@@ -1170,19 +1174,19 @@ html:not(#x-hi) .MemberDesk .MemberDesk-menuDanger .icon {
     content: '';
     position: absolute;
     top: 3px;
-    left: 3px;
+    inset-inline-start: 3px;
     width: 16px;
     height: 16px;
     border-radius: 50%;
     background: var(--md-bg);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-    transition: left 0.15s;
+    transition: inset-inline-start 0.15s;
   }
   &.is-on {
     background: var(--md-primary);
   }
   &.is-on::after {
-    left: 21px;
+    inset-inline-start: 21px;
   }
   &:disabled {
     opacity: 0.45;
@@ -1310,14 +1314,15 @@ html:not(#x-hi) .MemberDesk .MemberDesk-menuDanger .icon {
   font-size: 12px;
   font-weight: 700;
   color: var(--md-warn);
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 
 .MemberDesk-other {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px 10px 2px 2px;
+  padding-block: 2px;
+  padding-inline: 2px 10px;
   border-radius: 999px;
   background: var(--md-soft);
   font-weight: 600;
@@ -1367,7 +1372,8 @@ html:not(#x-hi) .MemberDesk .MemberDesk-menuDanger .icon {
 .MemberDesk-timeline {
   list-style: none;
   margin: 0;
-  padding: 0 0 0 4px;
+  padding-block: 0;
+  padding-inline: 4px 0;
 }
 
 .MemberDesk-event {
@@ -1380,7 +1386,7 @@ html:not(#x-hi) .MemberDesk .MemberDesk-menuDanger .icon {
   &::before {
     content: '';
     position: absolute;
-    left: 5px;
+    inset-inline-start: 5px;
     top: 14px;
     bottom: 0;
     width: 2px;
@@ -1650,7 +1656,7 @@ html[data-theme^='dark'] .MemberDeskConfirm {
   }
   .MemberDesk-heroActions {
     padding-top: 0;
-    margin-left: 0;
+    margin-inline-start: 0;
     width: 100%;
   }
   .MemberDesk-stats {
@@ -1661,7 +1667,7 @@ html[data-theme^='dark'] .MemberDeskConfirm {
     border-bottom: 1px solid var(--md-line);
 
     &:nth-child(2n) {
-      border-right: 0;
+      border-inline-end: 0;
     }
     dd {
       font-size: 17px;
@@ -1681,8 +1687,8 @@ html[data-theme^='dark'] .MemberDeskConfirm {
     padding-bottom: 130px;
   }
   .MemberDesk-bulk {
-    left: 12px;
-    right: 12px;
+    inset-inline-start: 12px;
+    inset-inline-end: 12px;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     transform: none;
     max-width: none;
@@ -1694,7 +1700,7 @@ html[data-theme^='dark'] .MemberDeskConfirm {
     flex-basis: 100%;
   }
   .MemberDesk-bulkClose {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 
@@ -1754,11 +1760,11 @@ html[data-theme^='dark'] .MemberDeskConfirm {
   }
   th:first-child,
   td:first-child {
-    left: 0;
+    inset-inline-start: 0;
   }
   th:nth-child(2),
   td:nth-child(2) {
-    left: 34px;
+    inset-inline-start: 34px;
     box-shadow: 1px 0 0 var(--md-line);
   }
   tbody tr:hover td:nth-child(-n + 2) {
